@@ -1,0 +1,812 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diário de Ninguém ✦</title>
+
+
+    <style>
+
+        /* =====================================
+           CONFIGURAÇÕES
+        ===================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #743f87 0%,
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #0d0712,
+                    #211329,
+                    #0a060e
+                );
+
+            padding: 40px 15px;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================
+           CONTAINER
+        ===================================== */
+
+        .container {
+
+            width: 100%;
+
+            max-width: 500px;
+
+            margin: auto;
+
+            text-align: center;
+        }
+
+
+        /* =====================================
+           ESTRELAS
+        ===================================== */
+
+        .estrela {
+
+            position: fixed;
+
+            color: white;
+
+            opacity: 0.5;
+
+            pointer-events: none;
+
+            animation: brilho 3s infinite;
+        }
+
+
+        .e1 {
+            top: 10%;
+            left: 10%;
+        }
+
+
+        .e2 {
+            top: 20%;
+            right: 12%;
+
+            animation-delay: 1s;
+        }
+
+
+        .e3 {
+            top: 50%;
+            left: 6%;
+
+            animation-delay: 2s;
+        }
+
+
+        .e4 {
+            bottom: 15%;
+            right: 8%;
+
+            animation-delay: 0.5s;
+        }
+
+
+        .e5 {
+            bottom: 10%;
+            left: 20%;
+
+            animation-delay: 1.5s;
+        }
+
+
+        @keyframes brilho {
+
+            0%,
+            100% {
+                opacity: 0.2;
+
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+
+                transform: scale(1.3);
+            }
+
+        }
+
+
+        /* =====================================
+           FOTO
+        ===================================== */
+
+        .foto {
+
+            width: 120px;
+
+            height: 120px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff9bdc,
+                    #b86cff,
+                    #7654ff
+                );
+
+            border: 5px solid #211329;
+
+            box-shadow:
+                0 0 30px
+                rgba(210, 120, 255, 0.5);
+
+            font-size: 45px;
+
+            overflow: hidden;
+        }
+
+
+        /* =====================================
+           FOTO PERSONALIZADA
+        ===================================== */
+
+        .foto img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+        }
+
+
+        /* =====================================
+           NOME
+        ===================================== */
+
+        h1 {
+
+            font-size: 29px;
+
+            margin-bottom: 6px;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .username {
+
+            color: #d7a5ed;
+
+            font-size: 14px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .descricao {
+
+            color: #ded2e2;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            max-width: 400px;
+
+            margin: auto;
+        }
+
+
+        /* =====================================
+           DECORAÇÃO
+        ===================================== */
+
+        .decoracao {
+
+            margin: 25px 0;
+
+            color: #d58bea;
+
+            letter-spacing: 5px;
+        }
+
+
+        /* =====================================
+           LINKS
+        ===================================== */
+
+        .links {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+
+        .link {
+
+            width: 100%;
+
+            min-height: 60px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 15px 20px;
+
+            color: white;
+
+            text-decoration: none;
+
+            background:
+                rgba(255, 255, 255, 0.07);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.15);
+
+            border-radius: 16px;
+
+            transition: 0.3s;
+        }
+
+
+        .link:hover {
+
+            transform:
+                translateY(-4px)
+                scale(1.02);
+
+            background:
+                rgba(255, 255, 255, 0.14);
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.3);
+        }
+
+
+        .icone {
+
+            width: 40px;
+
+            font-size: 23px;
+
+            text-align: center;
+        }
+
+
+        .nome {
+
+            flex: 1;
+
+            font-size: 16px;
+
+            font-weight: bold;
+        }
+
+
+        .seta {
+
+            opacity: 0.5;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================
+           CORES DOS LINKS
+        ===================================== */
+
+        .youtube:hover {
+
+            border-color: #ff6688;
+
+        }
+
+
+        .twitch:hover {
+
+            border-color: #a970ff;
+
+        }
+
+
+        .tiktok:hover {
+
+            border-color: #ff9bdd;
+
+        }
+
+
+        .discord:hover {
+
+            border-color: #8c8aff;
+
+        }
+
+
+        /* =====================================
+           LIVEPIX
+        ===================================== */
+
+        .apoio {
+
+            margin-top: 30px;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+
+            backdrop-filter: blur(10px);
+        }
+
+
+        .apoio h2 {
+
+            font-size: 21px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .apoio p {
+
+            color: #d5c8d9;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 18px;
+        }
+
+
+        .botao-livepix {
+
+            display: block;
+
+            width: 100%;
+
+            padding: 16px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff9bdc,
+                    #b86cff
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 5px 20px
+                rgba(200, 100, 255, 0.25);
+        }
+
+
+        .botao-livepix:hover {
+
+            transform:
+                translateY(-3px)
+                scale(1.02);
+
+            box-shadow:
+                0 8px 30px
+                rgba(200, 100, 255, 0.4);
+        }
+
+
+        /* =====================================
+           RODAPÉ
+        ===================================== */
+
+        footer {
+
+            margin-top: 30px;
+
+            color: #938399;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================
+           CELULAR
+        ===================================== */
+
+        @media (max-width: 500px) {
+
+            body {
+
+                padding:
+                    30px 15px;
+            }
+
+
+            .foto {
+
+                width: 105px;
+
+                height: 105px;
+            }
+
+
+            h1 {
+
+                font-size: 25px;
+            }
+
+
+            .descricao {
+
+                font-size: 13px;
+            }
+
+
+            .link {
+
+                min-height: 56px;
+
+                padding:
+                    14px 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         ESTRELAS
+    ===================================== -->
+
+    <div class="estrela e1">✦</div>
+
+    <div class="estrela e2">✧</div>
+
+    <div class="estrela e3">✦</div>
+
+    <div class="estrela e4">✧</div>
+
+    <div class="estrela e5">✦</div>
+
+
+
+    <div class="container">
+
+
+        <!-- =====================================
+             PERFIL
+        ===================================== -->
+
+        <div class="foto">
+
+    
+
+        🩷
+
+
+
+        </div>
+
+
+        <h1>
+
+            Diário de Ninguém
+
+        </h1>
+
+
+        <p class="username">
+
+            @diariodeninguem
+
+        </p>
+
+
+        <p class="descricao">
+
+            🎮 Um cantinho para jogos,
+            histórias e momentos aleatórios.
+
+            <br>
+
+            ✦ Seja bem-vindo ao meu diário ✦
+
+        </p>
+
+
+        <div class="decoracao">
+
+            ✦ ─── ✧ ─── ✦
+
+        </div>
+
+
+
+        <!-- =====================================
+             REDES SOCIAIS
+        ===================================== -->
+
+        <div class="links">
+
+
+            <!-- YOUTUBE -->
+
+            <a
+                class="link youtube"
+
+                href="https://www.youtube.com/@diariodeninguem-s1j"
+
+                target="_blank"
+
+                rel="noopener noreferrer"
+            >
+
+                <span class="icone">
+
+                    ▶
+
+                </span>
+
+
+                <span class="nome">
+
+                    YouTube
+
+                </span>
+
+
+                <span class="seta">
+
+                    ↗
+
+                </span>
+
+            </a>
+
+
+
+            <!-- TWITCH -->
+
+            <a
+                class="link twitch"
+
+                href="https://www.twitch.tv/diariodeninguem"
+
+                target="_blank"
+
+                rel="noopener noreferrer"
+            >
+
+                <span class="icone">
+
+                    🎮
+
+                </span>
+
+
+                <span class="nome">
+
+                    Twitch
+
+                </span>
+
+
+                <span class="seta">
+
+                    ↗
+
+                </span>
+
+            </a>
+
+
+
+            <!-- TIKTOK -->
+
+            <a
+                class="link tiktok"
+
+                href="https://www.tiktok.com/@diariodeninguemoficial"
+
+                target="_blank"
+
+                rel="noopener noreferrer"
+            >
+
+                <span class="icone">
+
+                    ♪
+
+                </span>
+
+
+                <span class="nome">
+
+                    TikTok
+
+                </span>
+
+
+                <span class="seta">
+
+                    ↗
+
+                </span>
+
+            </a>
+
+
+
+            <!-- DISCORD -->
+
+            <a
+                class="link discord"
+
+                href="https://discord.gg/EmxMCd8mQv"
+
+                target="_blank"
+
+                rel="noopener noreferrer"
+            >
+
+                <span class="icone">
+
+                    💬
+
+                </span>
+
+
+                <span class="nome">
+
+                    Discord
+
+                </span>
+
+
+                <span class="seta">
+
+                    ↗
+
+                </span>
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             LIVEPIX
+        ===================================== -->
+
+        <div class="apoio">
+
+
+            <h2>
+
+                ☕ Me apoie
+
+            </h2>
+
+
+            <p>
+
+                Gostou do conteúdo?
+
+                <br>
+
+                Você pode deixar um mimo
+                para apoiar o Diário de Ninguém ✨
+
+            </p>
+
+
+            <a
+                href="https://livepix.gg/diariodeninguem"
+
+                target="_blank"
+
+                rel="noopener noreferrer"
+
+                class="botao-livepix"
+            >
+
+                ☕ Apoiar no LivePix
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             RODAPÉ
+        ===================================== -->
+
+        <footer>
+
+            ✦ Diário de Ninguém ✦
+
+            <br>
+
+            feito com ♡ e muitos jogos
+
+        </footer>
+
+
+    </div>
+
+
+</body>
+
+</html>
+```
